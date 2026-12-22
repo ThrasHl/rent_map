@@ -1,0 +1,19 @@
+{
+  "start": "2025-12-18",
+  "end": "2026-12-17",
+  "exclude": [
+    "松江区",
+    "嘉定区",
+    "金山区",
+    "青浦区",
+    "奉贤区",
+    "崇明区"
+  ],
+  "excludeLingang": true,
+  "minArea": 10,
+  "priceRange": [
+    15,
+    500
+  ],
+  "hallWeight": 1.2
+}

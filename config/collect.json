@@ -1,0 +1,41 @@
+{
+  "sources": [
+    "gov",
+    "market",
+    "taiwu",
+    "bureau",
+    "fang",
+    "zufun",
+    "meethome",
+    "intl_chinahomerent",
+    "intl_istay",
+    "cn_ziroom",
+    "community",
+    "rentals",
+    "reach",
+    "smart",
+    "intl_unlock",
+    "cn_ke",
+    "public_gov_room"
+  ],
+  "govPages": 2,
+  "intervalSeconds": 3,
+  "timeoutSeconds": 20,
+  "perSourcePages": {
+    "taiwu": 12,
+    "bureau": 2,
+    "fang": 1,
+    "zufun": 6,
+    "meethome": 2,
+    "intl_chinahomerent": 3,
+    "intl_istay": 5,
+    "cn_ziroom": 10,
+    "community": 1,
+    "rentals": 1,
+    "reach": 1,
+    "smart": 1,
+    "intl_unlock": 2,
+    "cn_ke": 1,
+    "public_gov_room": 5
+  }
+}

@@ -1,0 +1,16 @@
+[project]
+name = "shanghai-rent-map"
+version = "1.0.0"
+description = "Offline Shanghai rent map and housing data tools"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+collect = ["Protego==0.7.0", "requests==2.34.2", "lxml==6.2.1"]
+reports = ["PyMuPDF==1.26.7"]
+geo = ["numpy==2.2.6", "osmium==4.4.0", "shapely==2.2.0"]
+
+[tool.setuptools]
+# The scripts are run from the project directory, not installed as packages.
+packages = []

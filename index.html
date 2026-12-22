@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#244edf">
+<title>上海租金地图 · 每平方米月租</title>
+<link rel="stylesheet" href="web/style.css">
+<link rel="stylesheet" href="web/dualmaps.css">
+<link rel="stylesheet" href="web/areas.css">
+<link rel="stylesheet" href="web/decision.css">
+<link rel="stylesheet" href="web/quality.css">
+<link rel="stylesheet" href="web/transit.css">
+<link rel="stylesheet" href="web/explore.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./index.html" aria-label="重置上海租金地图">
+    <svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#2955e8"/><path fill="#fff" d="M10 31V17l6-3v17zm9 0V10l6-3v24zm9 0V16l5 3v12z"/><circle cx="30.5" cy="11" r="3.5" fill="#95ecdd"/></svg>
+    <h1>上海租金地图</h1>
+  </a>
+  <nav id="kinds" aria-label="房租类型"></nav>
+  <div class="tools"><label class="source-select"><i data-icon="filter"></i><select id="source" aria-label="筛选信息来源"></select></label>
+    <div id="explore-wrap">
+      <button id="explore-button" aria-expanded="false" aria-controls="explore-menu"><i data-icon="grid"></i>分析工具</button>
+      <div id="explore-menu" role="group" aria-label="分析工具" hidden>
+        <button data-tool="draw"><i data-icon="draw"></i><span><b>绘制选区</b><small>圈选、保存与对照</small></span></button>
+        <button data-tool="dual"><i data-icon="dual"></i><span><b>双图对比</b><small>同步缩放，独立筛选</small></span></button>
+        <button data-tool="rail"><i data-icon="rail"></i><span><b>地铁分析</b><small>沿线租金与站点排名</small></span></button>
+        <button data-tool="commute"><i data-icon="route"></i><span><b>通勤找房</b><small>时间、预算和换乘</small></span></button>
+        <button data-tool="assess"><i data-icon="plot"></i><span><b>租金评估</b><small>同类房源与价格区间</small></span></button>
+        <button data-tool="cost"><i data-icon="cost"></i><span><b>居住成本</b><small>月度开销与方案比较</small></span></button>
+        <button data-tool="review"><i data-icon="review"></i><span><b>数据复核</b><small>异常、重复与纠错</small></span></button>
+        <button data-tool="weights"><i data-icon="filter"></i><span><b>来源权重</b><small>样本、等权或自定义</small></span></button>
+      </div>
+    </div>
+    <button id="guide" aria-label="数据说明" title="数据说明"><i data-icon="info"></i><span>数据说明</span></button>
+  </div>
+</header>
+<main>
+ <section id="map" aria-label="上海租金热力图">
+  <canvas id="surface" tabindex="0" aria-label="租金地图，方向键移动，加减键缩放，回车查看中心点"></canvas>
+  <button id="source-chip" class="float" hidden aria-label="清除来源筛选"><span></span><b aria-hidden="true">×</b></button>
+  <div id="map-top">
+   <div id="search-wrap" class="float">
+    <select id="area" aria-label="选择行政区"></select>
+    <div class="search-field"><i data-icon="search"></i><input id="search" autocomplete="off" placeholder="搜索小区、地铁站" aria-label="搜索小区、地铁站"><button aria-label="清除搜索" id="clearSearch" hidden>×</button></div>
+    <div id="matches" hidden></div>
+   </div>
+   <div class="map-right">
+   <label class="metric-box float"><i data-icon="plot"></i><select id="metric" aria-label="热力图指标"></select></label>
+   <div class="float" id="layerbox">
+    <button id="rail" aria-label="地铁图层" title="地铁图层" aria-pressed="true"><i data-icon="rail"></i>地铁</button>
+    <button id="layers" aria-label="图层设置" title="图层设置" aria-expanded="false"><i data-icon="layers"></i>图层</button>
+    <div id="layer-menu" hidden>
+      <label>租金热力 <input id="heat" type="checkbox" checked></label>
+      <label>单价标注 <input id="prices" type="checkbox" checked></label>
+      <label>地铁站名 <input id="railLabels" type="checkbox" checked></label>
+      <label>热力透明度 <input id="opacity" type="range" min="10" max="100" value="82"></label>
+      <select id="line" aria-label="高亮地铁线路"></select>
+    </div>
+   </div>
+  </div>
+  </div>
+  <div class="float" id="legend"><b>月租单价</b><span>元/㎡</span>
+   <div class="gradient"></div><div class="scale"><span>30</span><span>100</span><span>170</span><span>240</span><span>310+</span></div><small id="metric-note" hidden></small>
+  </div>
+  <div id="zoom">
+   <button class="float" id="all" aria-label="查看全上海轨交" title="查看全上海轨交"><i data-icon="all"></i></button>
+   <button class="float" id="home" title="返回初始视野" aria-label="返回初始视野"><i data-icon="home"></i></button>
+   <div class="float"><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button></div>
+  </div>
+  <div id="timeline" class="float">
+   <button id="play" title="逐月播放" aria-label="逐月播放"><i data-icon="play"></i></button>
+   <button id="year">全期</button>
+   <div id="months" aria-label="选择月份"></div>
+  </div>
+  <div id="credits"><span id="measure"></span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a></div>
+  <div id="tip" hidden></div>
+ </section>
+ <aside id="panel" aria-label="所选区域统计">
+  <div id="stats"></div>
+ </aside>
+</main>
+<dialog id="modal"><div id="modal-title"><h2></h2><button aria-label="关闭" id="close">×</button></div><div id="modal-inner"></div></dialog>
+<script src="web/data/basemap.js"></script>
+<script src="web/data/metro.js"></script>
+<script src="web/data/rent.js"></script>
+<script src="web/map.js"></script>
+<script src="web/statistics.js"></script>
+<script src="web/quality.js"></script>
+<script src="web/explore.js"></script>
+<script src="web/app.js"></script>
+<script src="web/areas.js"></script>
+<script src="web/dualmaps.js"></script>
+<script src="web/decision.js"></script>
+<script src="web/transit.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Online collectors and adapter tests. The map builder only needs the Python standard library.
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.22
+lxml==6.2.1
+requests==2.34.2
+urllib3==2.8.1
+Protego==0.7.0

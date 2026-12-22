@@ -1,0 +1,5 @@
+# Optional OSM geometry rebuild, including the collector runtime.
+-r requirements.txt
+numpy==2.2.6
+osmium==4.4.0
+shapely==2.2.0
