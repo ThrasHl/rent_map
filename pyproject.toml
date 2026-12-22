@@ -3,6 +3,7 @@ name = "shanghai-rent-map"
 version = "1.0.0"
 description = "Offline Shanghai rent map and housing data tools"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = []
 

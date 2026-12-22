@@ -90,4 +90,10 @@ npm.cmd run test:demo
 
 `data/`、`web/data/`、`work/`、本地数据库和导出文件均由 Git 忽略。提交前检查暂存文件和差异，避免在源码、文档和测试中粘贴真实报价、个人信息或认证信息。路径检查无法识别写入任意源码的资料。
 
-底图和轨交来源为 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，衍生地理数据库适用 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。参见[许可说明](LICENSE)。
+## 开源许可与数据使用
+
+本项目的原创代码、界面和文档采用 [MIT 许可证](LICENSE)。使用、修改或分发时，请在软件的副本或实质性部分中保留版权和许可声明。
+
+- 底图和轨交资料来自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，衍生地理数据库适用 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。
+- 租金记录、房源页面、报告和公告等第三方资料不在本项目的 MIT 授权范围内。请按各来源的访问和使用条件自行获取。
+- 第三方软件依赖保留各自的许可证。

@@ -2,6 +2,7 @@
   "name": "shanghai-rent-map",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "上海住宅租金地图与数据分析工具",
   "engines": {
     "node": ">=20"
